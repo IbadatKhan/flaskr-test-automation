@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Pytest & Reports
+.pytest_cache/
+.coverage
+htmlcov/
+reports/
+report.html
+junit.xml
+
+# Flask / SQLite local files
+instance/
+*.sqlite
+*.db
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
