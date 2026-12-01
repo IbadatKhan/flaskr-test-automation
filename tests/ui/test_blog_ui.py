@@ -61,3 +61,15 @@ def test_create_post_empty_title_stays_on_create_page(driver, base_url):
     post_page.click_new_post().enter_body("Body without title").click_save()
 
     assert "/create" in post_page.current_url
+
+
+@pytest.mark.ui
+def test_other_user_cannot_see_edit_link_for_authors_post(driver, base_url):
+    _login_as(driver, base_url, "author_one")
+    post_page = PostPage(driver)
+    post_page.create_post("Author One Post", "Owned content")
+    assert post_page.has_edit_links()
+    LoginPage(driver).logout()
+    _login_as(driver, base_url, "author_two")
+    assert "Author One Post" in post_page.get_post_titles()
+    assert not post_page.has_edit_links()
