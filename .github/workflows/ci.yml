@@ -1,0 +1,42 @@
+name: Test Suite CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  pytest-and-selenium:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Set up Chrome for Selenium
+        uses: browser-actions/setup-chrome@v1
+
+      - name: Run unit tests
+        run: pytest -m unit -v
+
+      - name: Run full test suite (headless Chrome) and generate HTML report
+        run: pytest --headless --html=reports/test_report.html --self-contained-html -v
+
+      - name: Upload HTML test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pytest-html-report
+          path: reports/test_report.html
