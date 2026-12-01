@@ -27,17 +27,22 @@ flaskr-test-automation/
 │   └── templates/
 ├── framework/                     # Page Object Model (POM) layer
 │   ├── locators/
-│   │   └── auth_locators.py       # Centralized Selenium element locators
+│   │   ├── auth_locators.py       # Authentication element locators
+│   │   └── post_locators.py       # Blog CRUD element locators
 │   └── pages/
 │       ├── base_page.py           # Explicit wait wrappers (WebDriverWait, alerts, URLs)
 │       ├── login_page.py          # Login & session navigation interactions
-│       └── register_page.py       # User registration form interactions
+│       ├── register_page.py       # User registration form interactions
+│       └── post_page.py           # Blog feed, create, edit & delete interactions
 ├── tests/
 │   ├── conftest.py                # Isolated temp SQLite DB, ephemeral live server & Chrome fixtures
 │   ├── unit/
-│   │   └── test_auth_logic.py     # Unit tests for registration, hashing, login & access checks
+│   │   ├── test_auth_logic.py     # Unit tests for registration, hashing, login & access checks
+│   │   ├── test_blog_logic.py     # Unit tests for blog CRUD workflows & validation
+│   │   └── test_db_and_access.py  # Unit tests for SQLite lifecycle & 403 author checks
 │   └── ui/
-│       └── test_auth_ui.py        # End-to-end Selenium UI workflow & flash alert assertions
+│       ├── test_auth_ui.py        # Auth UI workflow & flash alert assertions
+│       └── test_blog_ui.py        # Blog CRUD & multi-user isolation UI tests
 ├── pytest.ini                     # Test discovery rules & custom markers (unit, ui, smoke)
 └── requirements.txt               # Project dependencies
 ```
@@ -56,6 +61,9 @@ flaskr-test-automation/
 | :--- | :--- | :--- | :--- |
 | **Authentication** | Unit (`pytest`) | `tests/unit/test_auth_logic.py` | **14** *(valid signup & password hashing, missing fields, duplicate username, length boundaries, login session, invalid credentials, logout, `@login_required`)* |
 | **Authentication** | UI (`Selenium`) | `tests/ui/test_auth_ui.py` | **7** *(registration redirect, valid login nav state, duplicate user flash alert, invalid login flash alerts, logout, protected redirect)* |
+| **Blog CRUD** | Unit (`pytest`) | `tests/unit/test_blog_logic.py` | **13** *(feed ordering, post create/edit/delete, empty title boundaries, 404 checks, login protection)* |
+| **DB & Permissions** | Unit (`pytest`) | `tests/unit/test_db_and_access.py` | **4** *(DB connection reuse/teardown, `init-db` CLI command, 403 cross-user edit/delete protection)* |
+| **Blog & Isolation** | UI (`Selenium`) | `tests/ui/test_blog_ui.py` | **5** *(create post on feed, update post, delete post + alert confirm, empty title guard, cross-user Edit visibility)* |
 
 ---
 
